@@ -201,7 +201,7 @@ import Pyro4
 
 class h5File(h5py.File):
     def __init__(self, *args, **kwargs):
-        h5py.File.__init__(self, *args, **kwargs)
+        h5py.File.__init__(self, mode='a', *args, **kwargs)
 
     def add(self, key, data):
         data = np.array(data)
@@ -244,7 +244,7 @@ class h5File(h5py.File):
 
 class SlabFile(h5py.File):
     def __init__(self, *args, **kwargs):
-        h5py.File.__init__(self, *args, **kwargs)
+        h5py.File.__init__(self, mode='a', *args, **kwargs)
         # self.attrs["_script"] = open(sys.argv[0], 'r').read()
         # if self.mode is not 'r':
         # self.attrs["_script"] = get_script()
